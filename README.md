@@ -41,6 +41,12 @@ To remove it:
 sudo make uninstall
 ```
 
+## Preview
+
+<p align="center">
+  <img src="preview.png" alt="Network graph and interface info" width="800">
+</p>
+
 ## Keys
 
 | Key | Action |
