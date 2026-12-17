@@ -1,10 +1,3 @@
-// run: tcc -lcurl -run main.c
-//
-// WHAT THIS PROGRAM DOES:
-//   1. Download test: pull data from Cloudflare, measure how fast it arrives.
-//   2. Upload test:   push random data to Cloudflare, measure how fast it leaves.
-//   Both show a live speed and a final average.
-
 #include <dirent.h>
 #include <ctype.h>
 #include <curl/curl.h>   // libcurl: does HTTP + TLS for us
@@ -560,13 +553,13 @@ static void drawind_mids(WINDOW *w, ctx_24 *c) {
   if (c->wind_mid_page == PKT_PAGE) {
     mvwprintw(w, 0, 2, "    Packets L> ");
   } else if (c->wind_mid_page == PORT_PAGE) {
-    mvwprintw(w, 0, 2, " <H Packets    ");
+    mvwprintw(w, 0, 2, " <H Ports    ");
   }
   wattroff(w, A_BOLD);
 
   // Ports page
   if (c->wind_mid_page == PORT_PAGE) {
-    mvwprintw(w, 1, 2, "PROTO STATE     RECV-Q SEND-Q  LOCAL ADDRESS:PORT          PROCESS");
+    mvwprintw(w, 1, 2, "PROTO STATE RECV-Q SEND-Q   LOCAL ADDRESS:PORT         PROCESS");
     mvwhline(w, 2, 1, ACS_HLINE, wd - 2);
 
     int start_y = 3;
